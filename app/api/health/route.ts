@@ -35,9 +35,11 @@ export async function GET() {
   const missing = required.filter((k) => !process.env[k]);
 
   let database = false;
+  let canReadClients = false; // true only if the server can actually see at least one client row (no counts or data returned)
   try {
-    const { error } = await createAdminClient().from("clients").select("id", { head: true, count: "exact" }).limit(1);
+    const { error, count } = await createAdminClient().from("clients").select("id", { head: true, count: "exact" }).limit(1);
     database = !error;
+    canReadClients = !error && (count ?? 0) > 0;
   } catch {
     database = false;
   }
@@ -54,5 +56,5 @@ export async function GET() {
   };
 
   const ok = database && missing.length === 0;
-  return NextResponse.json({ ok, database, config: missing.length === 0, missing, keys }, { status: ok ? 200 : 503 });
+  return NextResponse.json({ ok, database, canReadClients, config: missing.length === 0, missing, keys }, { status: ok ? 200 : 503 });
 }
