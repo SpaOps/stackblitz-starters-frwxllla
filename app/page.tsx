@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import { useUser } from "@clerk/nextjs";
+import Landing from "@/components/Landing";
 
 const SAMPLE_SOPS = [
   {
@@ -119,122 +120,6 @@ function UpsellBanner() {
           Already a client? Sign in →
         </a>
       </div>
-    </div>
-  );
-}
-
-function Landing({ onStart }: any) {
-  const { isSignedIn } = useUser();
-  return (
-    <div style={{ minHeight: "100vh", background: theme.cream }}>
-      <Nav right={
-        <div className="nav-right" style={{ display: "flex", gap: 12, alignItems: "center" }}>
-          <a className="nav-link" href={isSignedIn ? "/portal" : "/login"} style={{ fontSize: 13, color: "#1A1612", textDecoration: "none", fontFamily: "'DM Sans',sans-serif", fontWeight: 500, padding: "10px 20px", border: "1.5px solid #E8E2D9", borderRadius: 2, letterSpacing: "0.08em", textTransform: "uppercase" as const }}>{isSignedIn ? "My Portal" : "Client Login"}</a>
-          <a className="nav-link" href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, color: "#1A1612", textDecoration: "none", fontFamily: "'DM Sans',sans-serif", fontWeight: 500, padding: "10px 20px", border: "1.5px solid #E8E2D9", borderRadius: 2, letterSpacing: "0.08em", textTransform: "uppercase" as const }}>Book a Call</a>
-          <Btn onClick={onStart}>Get Your Operations Manual</Btn>
-        </div>
-      } />
-      <section className="sec-hero" style={{ maxWidth: 900, margin: "0 auto", padding: "100px 48px 80px", textAlign: "center" }}>
-        <div className="fu1" style={{ display: "inline-block", background: theme.goldLight, padding: "6px 16px", borderRadius: 2, fontSize: 11, letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 32, fontWeight: 500 }}>Built exclusively for med spas</div>
-        <h1 className="fu2" style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: "clamp(42px,7vw,76px)", fontWeight: 300, lineHeight: 1.1, marginBottom: 28 }}>
-          Your entire med spa,<br /><em style={{ color: theme.gold }}>documented in minutes.</em>
-        </h1>
-        <p className="fu3" style={{ fontSize: 17, color: theme.muted, lineHeight: 1.7, maxWidth: 560, margin: "0 auto 48px", fontWeight: 300 }}>
-          SpaOps interviews your team and instantly builds a professional operations manual for every role, treatment, and workflow so your staff always knows exactly what to do.
-        </p>
-        <div className="fu4" style={{ display: "flex", gap: 16, justifyContent: "center", flexWrap: "wrap" }}>
-          <Btn primary onClick={onStart}>Build Your First SOP Free →</Btn>
-          <Btn onClick={() => document.getElementById("product")?.scrollIntoView({ behavior: "smooth" })}>See How It Works</Btn>
-        </div>
-      </section>
-
-      <div className="sec-stats" style={{ background: theme.dark, padding: "40px 48px" }}>
-        <div className="stats-grid" style={{ maxWidth: 900, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 32, textAlign: "center" }}>
-          {[["Every role", "Front desk, injectors, and managers each get procedures written for their job"], ["One source", "Your team stops asking you and starts checking the portal"], ["Under 7 days", "From onboarding call to a live staff portal your team can use"]].map(([s, l]) => (
-            <div key={s}><div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 34, fontWeight: 300, color: theme.gold, marginBottom: 8 }}>{s}</div><div style={{ fontSize: 13, color: theme.goldLight, lineHeight: 1.5, fontWeight: 300 }}>{l}</div></div>
-          ))}
-        </div>
-      </div>
-
-      <section className="sec-pad" style={{ maxWidth: 900, margin: "0 auto", padding: "80px 48px" }}>
-        <h2 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 40, fontWeight: 300, textAlign: "center", marginBottom: 56 }}>Everything your team needs to <em style={{ color: theme.gold }}>run like clockwork</em></h2>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(190px,1fr))", gap: 28 }}>
-          {[["✦", "Done-For-You Manuals", "Answer 6 questions about your spa. We write complete professional procedures for every workflow immediately."], ["◈", "Team Access", "Managers get admin access to create and update procedures. The rest of your team can view the library."], ["◇", "Staff Sign-Off Tracking", "Send a link, your team acknowledges each procedure, and you get a dated record of who signed what."], ["◉", "Shared Team Library", "Everyone on your team works from one portal, so everyone sees the same up-to-date procedures."]].map(([ic, ti, de]) => (
-            <div key={ti as string} className="hl" style={{ background: theme.card, border: `1px solid ${theme.border}`, borderRadius: 4, padding: 32 }}>
-              <div style={{ fontSize: 22, color: theme.gold, marginBottom: 14 }}>{ic}</div>
-              <h3 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 20, fontWeight: 500, marginBottom: 10 }}>{ti}</h3>
-              <p style={{ fontSize: 13, color: theme.muted, lineHeight: 1.7, fontWeight: 300 }}>{de}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="product" className="sec-pad" style={{ maxWidth: 1000, margin: "0 auto", padding: "20px 48px 80px", textAlign: "center" }}>
-        <h2 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 38, fontWeight: 300, marginBottom: 12 }}>See exactly what you are getting</h2>
-        <p style={{ color: theme.muted, marginBottom: 40, fontWeight: 300, maxWidth: 620, margin: "0 auto 40px", lineHeight: 1.7 }}>
-          One library for your whole team, with a dated record of who has read and signed every procedure. The screens below use sample data.
-        </p>
-        <img src="/screens/signoffs.webp" alt="A SpaOps procedure showing which staff members have signed it and who needs to sign again after an edit" loading="lazy" style={{ width: "100%", height: "auto", border: `1px solid ${theme.border}`, borderRadius: 4, boxShadow: "0 12px 48px rgba(0,0,0,0.08)" }} />
-        <p style={{ fontSize: 13, color: theme.muted, margin: "14px 0 44px" }}>Every sign-off is dated. When you edit a procedure, anyone who signed the old version is flagged to sign again.</p>
-        <div className="shot-row" style={{ display: "grid", gridTemplateColumns: "1.6fr 1fr", gap: 28, alignItems: "start", textAlign: "left" }}>
-          <div>
-            <img src="/screens/library.webp" alt="The SpaOps procedure library with search, categories and sign-off counts" loading="lazy" style={{ width: "100%", height: "auto", border: `1px solid ${theme.border}`, borderRadius: 4, boxShadow: "0 12px 48px rgba(0,0,0,0.08)" }} />
-            <p style={{ fontSize: 13, color: theme.muted, marginTop: 14 }}>Your whole library, searchable by category, with sign-off counts on every card.</p>
-          </div>
-          <div>
-            <img src="/screens/phone-detail.webp" alt="A SpaOps procedure and its sign-off record on a phone" loading="lazy" style={{ width: "100%", maxWidth: 300, height: "auto", display: "block", margin: "0 auto", border: `1px solid ${theme.border}`, borderRadius: 18, boxShadow: "0 12px 48px rgba(0,0,0,0.08)" }} />
-            <p style={{ fontSize: 13, color: theme.muted, marginTop: 14, textAlign: "center" }}>Works on any phone, so staff can read and sign anywhere.</p>
-          </div>
-        </div>
-        <div style={{ marginTop: 44, display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-          <a href="/demo" style={{ display: "inline-block", padding: "16px 32px", borderRadius: 2, fontFamily: "'DM Sans',sans-serif", fontSize: 13, fontWeight: 500, letterSpacing: "0.08em", textTransform: "uppercase", textDecoration: "none", color: theme.dark, background: `linear-gradient(135deg, ${theme.goldLight}, ${theme.gold})` }}>Try the live demo →</a>
-        </div>
-      </section>
-
-      <section id="portal" className="sec-pad" style={{ maxWidth: 940, margin: "0 auto", padding: "60px 48px 100px", textAlign: "center" }}>
-        <h2 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 38, fontWeight: 300, marginBottom: 12 }}>Simple, transparent pricing</h2>
-        <p style={{ color: theme.muted, marginBottom: 48, fontWeight: 300 }}>Two plans. Same system. Pro is built for one location. Concierge covers up to three and adds more hands-on help.</p>
-
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(300px,100%),1fr))", gap: 24, alignItems: "start" }}>
-
-          <div className="price-card" style={{ background: theme.card, border: `2px solid ${theme.gold}`, borderRadius: 4, padding: "48px 36px 36px", position: "relative", textAlign: "left" }}>
-            <div style={{ position: "absolute", top: -14, left: "50%", transform: "translateX(-50%)", background: theme.gold, color: theme.dark, padding: "4px 20px", borderRadius: 2, fontSize: 11, letterSpacing: "0.1em", textTransform: "uppercase" as const, fontWeight: 500, whiteSpace: "nowrap" as const }}>Most Popular</div>
-            <div style={{ fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: theme.muted, marginBottom: 12 }}>Pro</div>
-            <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 54, fontWeight: 300, lineHeight: 1 }}>$299<span style={{ fontSize: 17, color: theme.muted }}>/mo</span></div>
-            <p style={{ color: theme.muted, margin: "12px 0 28px", fontWeight: 300, fontSize: 14, lineHeight: 1.6 }}>For the spa that has outgrown tribal knowledge.</p>
-            {["One location", "Unlimited SOP generation and self-service editing", "Shared team library, admin and team access", "Staff sign-off tracking with dated records", "Guided onboarding call", "Email support, replies within 2 business days"].map(f => (
-              <div key={f} style={{ display: "flex", alignItems: "flex-start", gap: 10, marginBottom: 11 }}>
-                <span style={{ color: theme.sage, flexShrink: 0 }}>✓</span>
-                <span style={{ fontSize: 14, fontWeight: 300, lineHeight: 1.5 }}>{f}</span>
-              </div>
-            ))}
-            <div style={{ marginTop: 28 }}><Btn primary full onClick={() => { window.location.href = isSignedIn ? "/portal" : BUY_URL; }}>{isSignedIn ? "Go to My Portal →" : "Get Started with Pro →"}</Btn><a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" style={{ display: "block", marginTop: 14, textAlign: "center", fontSize: 13, color: theme.muted, textDecoration: "underline", fontFamily: "'DM Sans',sans-serif" }}>or book a 15-minute call first</a></div>
-          </div>
-
-          <div className="price-card" style={{ background: theme.dark, border: `1px solid ${theme.dark}`, borderRadius: 4, padding: "48px 36px 36px", textAlign: "left" }}>
-            <div style={{ fontSize: 12, letterSpacing: "0.12em", textTransform: "uppercase" as const, color: theme.goldLight, marginBottom: 12 }}>Concierge</div>
-            <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 54, fontWeight: 300, lineHeight: 1, color: theme.cream }}>$499<span style={{ fontSize: 17, color: theme.muted }}>/mo</span></div>
-            <p style={{ color: theme.goldLight, margin: "12px 0 28px", fontWeight: 300, fontSize: 14, lineHeight: 1.6, opacity: 0.75 }}>For multi-location practices that want it handled.</p>
-            {["Everything in Pro, plus:", "Covers up to 3 locations", "Up to 2 SOP revisions from us each month", "Monthly workflow review call", "We help build your first library", "Priority support, replies within 1 business day"].map((f, i) => (
-              <div key={f} style={{ display: "flex", alignItems: "flex-start", gap: 10, marginBottom: 11 }}>
-                <span style={{ color: i === 0 ? "transparent" : theme.gold, flexShrink: 0 }}>✓</span>
-                <span style={{ fontSize: 14, fontWeight: i === 0 ? 400 : 300, lineHeight: 1.5, color: i === 0 ? theme.gold : theme.cream }}>{f}</span>
-              </div>
-            ))}
-            <div style={{ marginTop: 28 }}><div className="btn-on-dark"><Btn full onClick={() => { window.location.href = isSignedIn ? "/portal" : BUY_URL; }}>{isSignedIn ? "Go to My Portal →" : "Get Started with Concierge →"}</Btn></div><a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" style={{ display: "block", marginTop: 14, textAlign: "center", fontSize: 13, color: theme.goldLight, textDecoration: "underline", fontFamily: "'DM Sans',sans-serif" }}>or book a 15-minute call first</a></div>
-          </div>
-
-        </div>
-
-        <p style={{ color: theme.muted, marginTop: 32, fontWeight: 300, fontSize: 13 }}>
-          Founding customer pricing: your rate stays locked for as long as you stay. No contracts. Cancel anytime.
-        </p>
-      </section>
-
-      <footer className="sec-foot" style={{ borderTop: `1px solid ${theme.border}`, padding: "28px 48px", textAlign: "center" }}>
-        <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 20, color: theme.gold, marginBottom: 6 }}>SpaOps</div>
-        <p style={{ fontSize: 12, color: theme.muted }}>© 2026 SpaOps — Built for med spas, by operators who get it.</p>
-      </footer>
     </div>
   );
 }
