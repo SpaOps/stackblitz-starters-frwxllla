@@ -42,10 +42,19 @@ const css = `
   .ld .burger{display:none;width:52px;height:52px;border-radius:50%;border:1px solid ${c.line};background:${c.cream};cursor:pointer;align-items:center;justify-content:center}
   .ld .menu{display:none}
   .ld .hero{padding:72px 0 64px}
-  .ld .heroGrid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+  .ld .heroGrid{display:block}
+  .ld .heroText{max-width:720px}
+  .ld .heroShot{margin-top:56px}
   .ld .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:${c.muted};margin-bottom:22px}
-  .ld .shot{border-radius:28px;padding:28px;background:linear-gradient(135deg,#D9C4A0,#B89B72 55%,#8F7550);box-shadow:0 30px 60px rgba(60,40,10,.18)}
-  .ld .shot img{display:block;width:100%;height:auto;border-radius:16px;background:#fff}
+  .ld .shot{border-radius:28px;padding:22px;background:linear-gradient(135deg,#D9C4A0,#B89B72 55%,#8F7550);box-shadow:0 30px 60px rgba(60,40,10,.18)}
+  .ld .shot img{display:block;width:100%;height:auto;border-radius:16px;background:#fff;cursor:zoom-in}
+  .ld .zoomhint{font-size:13px;text-align:center;margin-top:10px;color:#8a837b}
+  .ld .lb{position:fixed;inset:0;z-index:100;background:rgba(20,16,12,.9);overflow:auto;padding:24px;cursor:zoom-out}
+  .ld .lb img{display:block;width:min(1600px,100%);min-width:min(900px,100%);height:auto;margin:40px auto;border-radius:10px;background:#fff}
+  .ld .lb button{position:fixed;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:none;background:#FAF7F2;font-size:26px;line-height:1;cursor:pointer}
+  .ld .stack{display:block}
+  .ld .stackText{max-width:760px}
+  .ld .stackShot{margin-top:48px}
   .ld .cap{font-size:15px;margin-top:16px;text-align:center}
   .ld .two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
   .ld .docs{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-top:8px}
@@ -73,9 +82,12 @@ const css = `
   .ld footer{border-top:1px solid ${c.line};padding:36px 0;text-align:center}
   .ld footer p{font-size:13px;line-height:1.6;margin-top:8px}
   @media (max-width:860px){
+    .ld .heroShot,.ld .stackShot{margin-top:36px}
+    .ld .shot{padding:14px;border-radius:20px}
+    .ld .lb img{min-width:900px;margin:56px 0}
     .ld .sec{padding:64px 0}
     .ld .hero{padding:48px 0 40px}
-    .ld .heroGrid,.ld .two,.ld .docs,.ld .plans,.ld .steps{grid-template-columns:1fr;gap:32px}
+    .ld .two,.ld .docs,.ld .plans,.ld .steps{grid-template-columns:1fr;gap:32px}
     .ld .docs{gap:0}
     .ld .links{display:none}
     .ld .burger{display:flex}
@@ -100,6 +112,7 @@ function scrollToId(id: string) {
 export default function Landing({ onStart }: { onStart: () => void }) {
   const { isSignedIn } = useUser();
   const [open, setOpen] = useState(false);
+  const [zoom, setZoom] = useState<{ src: string; alt: string } | null>(null);
 
   const go = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault();
@@ -147,7 +160,7 @@ export default function Landing({ onStart }: { onStart: () => void }) {
         {/* Hero */}
         <section className="hero">
           <div className="wrap heroGrid">
-            <div>
+            <div className="heroText">
               <div className="eyebrow">Operations manuals and staff sign-offs for med spas</div>
               <h1>How to write SOPs <em>for a med spa</em></h1>
               <p style={{ margin: "26px 0 34px", maxWidth: 560 }}>
@@ -159,11 +172,12 @@ export default function Landing({ onStart }: { onStart: () => void }) {
               </div>
               <p style={{ fontSize: 13, marginTop: 18 }}>Built for med spas · No credit card required</p>
             </div>
-            <div>
+            <div className="heroShot">
               <div className="shot">
-                <img src="/screens/library.webp" width={1600} height={1040} alt="The SpaOps procedure library showing four SOPs with staff sign-off counts" />
+                <img src="/screens/library.webp" width={1600} height={1040} alt="The SpaOps procedure library showing four SOPs with staff sign-off counts" onClick={() => setZoom({ src: "/screens/library.webp", alt: "The SpaOps procedure library showing four SOPs with staff sign-off counts" })} />
               </div>
-              <p className="cap">The SpaOps procedure library, shown with sample data.</p>
+              <p className="cap" style={{ marginTop: 16, marginBottom: 0 }}>The SpaOps procedure library, shown with sample data.</p>
+              <p className="zoomhint">Tap or click the image to enlarge</p>
             </div>
           </div>
         </section>
@@ -246,8 +260,8 @@ export default function Landing({ onStart }: { onStart: () => void }) {
 
         {/* Sign-offs */}
         <section className="sec">
-          <div className="wrap two">
-            <div>
+          <div className="wrap stack">
+            <div className="stackText">
               <h2>Keep sign-offs up to date</h2>
               <p>
                 Assign an owner to each SOP. When the process changes, have that person update the shared copy, date the new version, and tell staff what changed. Remove outdated copies from places your team still looks for instructions.
@@ -262,11 +276,12 @@ export default function Landing({ onStart }: { onStart: () => void }) {
                 <a className="pill light" href="/demo">Try the live demo</a>
               </div>
             </div>
-            <div>
+            <div className="stackShot">
               <div className="shot">
-                <img src="/screens/signoffs.webp" width={1600} height={1062} alt="SpaOps staff sign-off table with dated sign-offs and before last edit markers" />
+                <img src="/screens/signoffs.webp" width={1600} height={1062} alt="SpaOps staff sign-off table with dated sign-offs and before last edit markers" onClick={() => setZoom({ src: "/screens/signoffs.webp", alt: "SpaOps staff sign-off table with dated sign-offs and before last edit markers" })} />
               </div>
-              <p className="cap">Staff sign-offs, shown with sample data.</p>
+              <p className="cap" style={{ marginTop: 16, marginBottom: 0 }}>Staff sign-offs, shown with sample data.</p>
+              <p className="zoomhint">Tap or click the image to enlarge</p>
             </div>
           </div>
         </section>
@@ -366,6 +381,13 @@ export default function Landing({ onStart }: { onStart: () => void }) {
           </div>
         </section>
       </main>
+
+      {zoom && (
+        <div className="lb" role="dialog" aria-label="Enlarged screenshot" onClick={() => setZoom(null)}>
+          <button aria-label="Close" onClick={() => setZoom(null)}>×</button>
+          <img src={zoom.src} alt={zoom.alt} />
+        </div>
+      )}
 
       <footer>
         <div className="wrap">
