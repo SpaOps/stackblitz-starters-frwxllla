@@ -5,6 +5,11 @@ export const dynamic = "force-dynamic";
 
 // Reads only the non-secret claims (role, project ref) from a Supabase JWT key. Never returns the key itself.
 function keyClaims(key?: string): { role: string; ref: string } {
+  // New-style Supabase keys are not JWTs; report only their type tag (sb_secret / sb_publishable).
+  if (key && key.startsWith("sb_")) {
+    const tag = key.split("_").slice(0, 2).join("_");
+    return { role: tag === "sb_secret" || tag === "sb_publishable" ? tag : "sb_other", ref: "" };
+  }
   try {
     const part = (key ?? "").split(".")[1];
     if (!part) return { role: key ? "not-a-jwt" : "missing", ref: "" };
