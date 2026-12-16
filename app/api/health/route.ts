@@ -3,6 +3,18 @@ import { createAdminClient } from "@/lib/supabase";
 
 export const dynamic = "force-dynamic";
 
+// Reads only the non-secret claims (role, project ref) from a Supabase JWT key. Never returns the key itself.
+function keyClaims(key?: string): { role: string; ref: string } {
+  try {
+    const part = (key ?? "").split(".")[1];
+    if (!part) return { role: key ? "not-a-jwt" : "missing", ref: "" };
+    const json = JSON.parse(Buffer.from(part.replace(/-/g, "+").replace(/_/g, "/"), "base64").toString("utf8"));
+    return { role: String(json.role ?? "unknown"), ref: String(json.ref ?? "") };
+  } catch {
+    return { role: "unreadable", ref: "" };
+  }
+}
+
 // Public uptime check for an external monitor. Reveals only ok/not-ok and the NAMES of missing settings, never values.
 export async function GET() {
   const required = [
@@ -25,6 +37,17 @@ export async function GET() {
     database = false;
   }
 
+  // Key sanity check: roles and whether each key belongs to the same project as the URL. No secrets are returned.
+  const urlRef = (process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/^https?:\/\//, "").split(".")[0];
+  const service = keyClaims(process.env.SUPABASE_SERVICE_ROLE_KEY);
+  const anon = keyClaims(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+  const keys = {
+    serviceKeyRole: service.role,
+    serviceKeyMatchesUrl: service.ref ? service.ref === urlRef : null,
+    anonKeyRole: anon.role,
+    anonKeyMatchesUrl: anon.ref ? anon.ref === urlRef : null,
+  };
+
   const ok = database && missing.length === 0;
-  return NextResponse.json({ ok, database, config: missing.length === 0, missing }, { status: ok ? 200 : 503 });
+  return NextResponse.json({ ok, database, config: missing.length === 0, missing, keys }, { status: ok ? 200 : 503 });
 }
