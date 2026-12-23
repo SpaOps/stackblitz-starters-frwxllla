@@ -35,7 +35,7 @@ const css = `
   .ld .row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
   .ld .nav{position:sticky;top:0;z-index:20;background:${c.cream};border-bottom:1px solid ${c.line}}
   .ld .navin{display:flex;align-items:center;justify-content:space-between;height:76px}
-  .ld .logo{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;letter-spacing:.02em;text-decoration:none;color:${c.ink};cursor:pointer;background:none;border:none}
+  .ld .logo{display:inline-flex;align-items:center;gap:10px;font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:600;letter-spacing:.02em;text-decoration:none;color:${c.ink};cursor:pointer;background:none;border:none}
   .ld .links{display:flex;align-items:center;gap:30px}
   .ld .links a{font-size:15px;color:${c.ink};text-decoration:none}
   .ld .links a.pill{padding:12px 24px;font-size:14px;color:${c.cream}}
@@ -109,6 +109,15 @@ function scrollToId(id: string) {
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+function LogoMark({ size = 32 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 512 512" aria-hidden="true" focusable="false" style={{ flex: "none" }}>
+      <rect width="512" height="512" rx="112" fill="#1A1612" />
+      <path d="M132 268 L222 358 L384 166" fill="none" stroke="#B58E4C" strokeWidth="52" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 export default function Landing({ onStart }: { onStart: () => void }) {
   const { isSignedIn } = useUser();
   const [open, setOpen] = useState(false);
@@ -129,7 +138,8 @@ export default function Landing({ onStart }: { onStart: () => void }) {
         <div className="wrap">
           <div className="navin">
             <button className="logo" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="SpaOps home">
-              Spa<span style={{ color: c.gold }}>Ops</span>
+              <LogoMark size={34} />
+              <span>Spa<span style={{ color: c.gold }}>Ops</span></span>
             </button>
             <nav className="links" aria-label="Main">
               <a href="#how" onClick={go("how")}>How it works</a>
@@ -391,7 +401,7 @@ export default function Landing({ onStart }: { onStart: () => void }) {
 
       <footer>
         <div className="wrap">
-          <div className="logo" style={{ cursor: "default" }}>Spa<span style={{ color: c.gold }}>Ops</span></div>
+          <div className="logo" style={{ cursor: "default" }}><LogoMark size={34} /><span>Spa<span style={{ color: c.gold }}>Ops</span></span></div>
           <p>SpaOps generates draft procedures for your medical director to review. It does not provide medical or legal advice, and no patient information should be entered.</p>
           <p>© 2026 SpaOps · Built for med spas · <a href="/login" style={{ color: c.muted }}>Client login</a></p>
         </div>
